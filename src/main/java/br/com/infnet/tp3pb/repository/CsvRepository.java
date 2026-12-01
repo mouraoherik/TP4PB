@@ -68,7 +68,7 @@ public abstract class CsvRepository<T> {
                 id = atual;
             }
         }
-        long novoId = id++;
+        long novoId = id + 1;
         T novo = adicionado.apply(novoId);
         itens.add(novo);
         salvarTodos(itens);
