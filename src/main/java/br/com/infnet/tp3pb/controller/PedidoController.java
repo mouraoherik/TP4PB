@@ -2,12 +2,14 @@ package br.com.infnet.tp3pb.controller;
 
 
 import br.com.infnet.tp3pb.model.Pedido;
+import br.com.infnet.tp3pb.model.StatusPedido;
 import br.com.infnet.tp3pb.service.PedidoService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -40,7 +42,7 @@ public class PedidoController {
     public ResponseEntity salvar(@Valid @RequestBody Pedido pedido){
         Pedido criado = pedidoService.cadastrarPedido(pedido.getIdCliente(),
                 pedido.getIdInstrumento(),pedido.getDataEntrada(),pedido.getDataEntrega(),
-                pedido.getProblemaRelatado(),pedido.getPreco(),pedido.getStatusPedido());
+                pedido.getProblemaRelatado(),pedido.getPreco());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(criado);
     }
@@ -54,5 +56,19 @@ public class PedidoController {
                 entrada.getPreco(),entrada.getStatusPedido());
 
         return ResponseEntity.ok().body(entrada);
+    }
+
+    @PutMapping("{id}/atualizarStatus")
+    public ResponseEntity atualizarStatus(@PathVariable Long id, @Valid @RequestBody StatusPedido status){
+        Pedido atualizado = pedidoService.atualizarStatus(id,status);
+
+        return ResponseEntity.ok().body(atualizado);
+    }
+
+    @PutMapping("{id}/atualizarDataEntrega")
+    public ResponseEntity atualizarStatus(@PathVariable Long id, @Valid @RequestBody LocalDate data){
+        Pedido atualizado = pedidoService.atualizarDataEntrega(id,data);
+
+        return ResponseEntity.ok().body(atualizado);
     }
 }

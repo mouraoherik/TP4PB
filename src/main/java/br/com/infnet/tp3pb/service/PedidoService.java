@@ -32,9 +32,11 @@ public class PedidoService {
 
 
     public Pedido cadastrarPedido(Long idCliente, Long idInstrumento, LocalDate dataEntrada, LocalDate dataEntrega,
-                                  String problemaRelatado, BigDecimal preco, StatusPedido statusPedido){
+                                  String problemaRelatado, BigDecimal preco){
         validarCliente(idCliente);
         validarInstrumento(idInstrumento);
+        StatusPedido statusPedido = StatusPedido.AGUARDANDO_ORCAMENTO;
+
 
         return repository.adicionar(id -> new Pedido(id,
                 idCliente,
@@ -62,6 +64,22 @@ public class PedidoService {
                 preco,
                 statusPedido);
 
+        repository.atualizar(atualizado);
+
+        return atualizado;
+    }
+
+    public Pedido atualizarStatus(Long id,StatusPedido statusPedido){
+        Pedido atualizado = buscarPorId(id);
+        atualizado.setStatusPedido(statusPedido);
+        repository.atualizar(atualizado);
+
+        return atualizado;
+    }
+
+    public Pedido atualizarDataEntrega(Long id,LocalDate data){
+        Pedido atualizado = buscarPorId(id);
+        atualizado.setDataEntrega(data);
         repository.atualizar(atualizado);
 
         return atualizado;
