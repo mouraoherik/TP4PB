@@ -4,11 +4,9 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.StringJoiner;
 import java.util.function.LongFunction;
 
 public abstract class CsvRepository<T> {
@@ -52,13 +50,25 @@ public abstract class CsvRepository<T> {
 
 
     public Optional<T> buscarPorId(Long id) {
-        return listar().stream().filter(i -> id(i).equals(id)).findFirst();
+        for (T item : listar()){
+            if(id(item).equals(id)){
+                return Optional.of(item);
+            }
+        }
+        return null;
     }
 
 
     public T adicionar(LongFunction<T> adicionado) {
         List<T> itens = listar();
-        long novoId = itens.stream().mapToLong(this::id).max().orElse(0L) + 1;
+        long id = 0L;
+        for (T item : itens){
+            long atual = id(item);
+            if (atual > id){
+                id = atual;
+            }
+        }
+        long novoId = id++;
         T novo = adicionado.apply(novoId);
         itens.add(novo);
         salvarTodos(itens);
@@ -87,13 +97,13 @@ public abstract class CsvRepository<T> {
         List<String> linhas = new ArrayList<>();
         linhas.add(cabecalho);
         for (T item : itens) {
-            String[] campos = entradas(item);
-            StringJoiner linha = new StringJoiner(String.valueOf(separador));
-            for (String campo : campos) linha.add(escapar(campo));
-            linhas.add(linha.toString());
+            List<String> valoresLinha = new ArrayList<>();
+            for (String campo : entradas(item)){
+                valoresLinha.add(escapar(campo));
+            }
+            linhas.add(String.join(";", valoresLinha));
         }
         try {
-            if (arquivo.getParent() != null) Files.createDirectories(arquivo.getParent());
             Files.write(arquivo, linhas);
         } catch (IOException e) {
             throw new UncheckedIOException("Erro ao gravar " + arquivo, e);
