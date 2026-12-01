@@ -24,7 +24,7 @@ public class PedidoRepository extends CsvRepository<Pedido> {
     }
 
     @Override
-    protected String[] paraCampos(Pedido p) {
+    protected String[] entradas(Pedido p) {
         return new String[]{
                 p.getIdPedido().toString(),p.getIdCliente().toString(),String.valueOf(p.getIdInstrumento()),
                         p.getDataEntrada().toString(), p.getDataEntrega() == null ? "" : p.getDataEntrega().toString(),

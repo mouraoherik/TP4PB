@@ -15,7 +15,7 @@ public class ClienteRepository extends CsvRepository<Cliente> {
 
     @Override protected Long id(Cliente c) { return c.getIdCliente(); }
 
-    @Override protected String[] paraCampos(Cliente c) {
+    @Override protected String[] entradas(Cliente c) {
         return new String[] {
                 c.getIdCliente().toString(), c.getNome(), c.getTelefone(),
                 c.getEmail(), c.getEndereco()

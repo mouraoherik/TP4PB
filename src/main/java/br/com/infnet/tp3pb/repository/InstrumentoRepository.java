@@ -20,7 +20,7 @@ public class InstrumentoRepository extends CsvRepository<Instrumento> {
     }
 
     @Override
-    protected String[] paraCampos(Instrumento i) {
+    protected String[] entradas(Instrumento i) {
         return new String[]{
                 i.getIdInstrumento().toString(),i.getIdCliente().toString(),
                 i.getTipoInstrumento(),i.getMarca(), i.getModelo(), i.getNumeroSerie()
