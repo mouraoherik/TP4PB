@@ -58,6 +58,12 @@ public class PedidoController {
         return ResponseEntity.ok().body(entrada);
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity deletar(@PathVariable Long id){
+        pedidoService.remover(id);
+        return ResponseEntity.noContent().build();
+    }
+
     @PutMapping("{id}/atualizarStatus")
     public ResponseEntity atualizarStatus(@PathVariable Long id, @Valid @RequestBody StatusPedido status){
         Pedido atualizado = pedidoService.atualizarStatus(id,status);
