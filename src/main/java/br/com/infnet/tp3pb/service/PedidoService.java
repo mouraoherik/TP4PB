@@ -3,13 +3,10 @@ package br.com.infnet.tp3pb.service;
 import br.com.infnet.tp3pb.model.Pedido;
 import br.com.infnet.tp3pb.model.StatusPedido;
 import br.com.infnet.tp3pb.repository.PedidoRepository;
-import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.time.Year;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 

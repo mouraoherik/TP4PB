@@ -2,13 +2,10 @@ package br.com.infnet.tp3pb.controller;
 
 import br.com.infnet.tp3pb.model.ErrorResponse;
 import br.com.infnet.tp3pb.model.Instrumento;
-import br.com.infnet.tp3pb.repository.InstrumentoRepository;
-import br.com.infnet.tp3pb.service.ClienteService;
 import br.com.infnet.tp3pb.service.InstrumentoService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;

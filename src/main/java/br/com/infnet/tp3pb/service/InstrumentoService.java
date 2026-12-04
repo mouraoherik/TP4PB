@@ -3,7 +3,6 @@ package br.com.infnet.tp3pb.service;
 import br.com.infnet.tp3pb.model.Instrumento;
 import br.com.infnet.tp3pb.repository.InstrumentoRepository;
 import org.springframework.stereotype.Service;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 

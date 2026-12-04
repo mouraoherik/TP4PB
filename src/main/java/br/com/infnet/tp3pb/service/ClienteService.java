@@ -3,7 +3,6 @@ package br.com.infnet.tp3pb.service;
 
 import br.com.infnet.tp3pb.model.Cliente;
 import br.com.infnet.tp3pb.repository.ClienteRepository;
-import jakarta.validation.Valid;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
