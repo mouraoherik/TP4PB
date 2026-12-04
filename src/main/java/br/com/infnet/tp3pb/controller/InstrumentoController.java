@@ -1,5 +1,6 @@
 package br.com.infnet.tp3pb.controller;
 
+import br.com.infnet.tp3pb.model.ErrorResponse;
 import br.com.infnet.tp3pb.model.Instrumento;
 import br.com.infnet.tp3pb.repository.InstrumentoRepository;
 import br.com.infnet.tp3pb.service.ClienteService;
@@ -11,6 +12,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 @RestController
 @RequestMapping("/instrumentos")
@@ -67,5 +69,17 @@ public class InstrumentoController {
         instrumentoService.remover(id);
 
         return ResponseEntity.noContent().build();
+    }
+
+    @ExceptionHandler(NoSuchElementException.class)
+    public ResponseEntity<ErrorResponse> instrumentoNaoEncontrado(NoSuchElementException exception) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponse(exception.getMessage()));
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ErrorResponse> campoIncorreto(IllegalArgumentException exception) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponse(exception.getMessage()));
     }
 }

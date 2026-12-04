@@ -5,6 +5,7 @@ import br.com.infnet.tp3pb.repository.InstrumentoRepository;
 import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 @Service
 public class InstrumentoService {
@@ -21,8 +22,9 @@ public class InstrumentoService {
         return repository.listar();
     }
 
-    public Instrumento buscarPorId(Long id){
-        return repository.buscarPorId(id).orElseThrow();
+    public Instrumento buscarPorId(Long id)
+    {
+        return repository.buscarPorId(id).orElseThrow(() -> new NoSuchElementException("Instrumento nao existe"));
     }
 
 
@@ -64,7 +66,7 @@ public class InstrumentoService {
         try {
             clienteService.buscarPorId(id);
         } catch (IllegalArgumentException e){
-            throw new IllegalArgumentException("Cliente " + id + " nao existe.");
+            throw new IllegalArgumentException("Cliente nao existe.");
         }
     }
 }

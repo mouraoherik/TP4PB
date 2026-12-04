@@ -55,7 +55,7 @@ public abstract class CsvRepository<T> {
                 return Optional.of(item);
             }
         }
-        return null;
+        return Optional.empty();
     }
 
 

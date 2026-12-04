@@ -1,6 +1,7 @@
 package br.com.infnet.tp3pb.controller;
 
 
+import br.com.infnet.tp3pb.model.ErrorResponse;
 import br.com.infnet.tp3pb.model.Pedido;
 import br.com.infnet.tp3pb.model.StatusPedido;
 import br.com.infnet.tp3pb.service.PedidoService;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 @RestController
 @RequestMapping("/pedidos")
@@ -41,7 +43,7 @@ public class PedidoController {
     @PostMapping
     public ResponseEntity salvar(@Valid @RequestBody Pedido pedido){
         Pedido criado = pedidoService.cadastrarPedido(pedido.getIdCliente(),
-                pedido.getIdInstrumento(),pedido.getDataEntrada(),pedido.getDataEntrega(),
+                pedido.getIdInstrumento(),pedido.getDataEntrada(),
                 pedido.getProblemaRelatado(),pedido.getPreco());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(criado);
@@ -72,9 +74,27 @@ public class PedidoController {
     }
 
     @PutMapping("{id}/atualizarDataEntrega")
-    public ResponseEntity atualizarStatus(@PathVariable Long id, @Valid @RequestBody LocalDate data){
+    public ResponseEntity atualizarDataEntrega(@PathVariable Long id, @Valid @RequestBody LocalDate data){
         Pedido atualizado = pedidoService.atualizarDataEntrega(id,data);
 
         return ResponseEntity.ok().body(atualizado);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity deletar(@PathVariable Long id){
+        pedidoService.remover(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @ExceptionHandler(NoSuchElementException.class)
+    public ResponseEntity<ErrorResponse> pedidoNaoEncontrado(NoSuchElementException exception) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponse(exception.getMessage()));
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ErrorResponse> campoIncorreto(IllegalArgumentException exception) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponse(exception.getMessage()));
     }
 }

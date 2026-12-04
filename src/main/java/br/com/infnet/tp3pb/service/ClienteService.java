@@ -20,7 +20,7 @@ public class ClienteService {
 
     public Cliente buscarPorId(Long id) {
         return repository.buscarPorId(id)
-                .orElseThrow();
+                .orElseThrow(() -> new IllegalArgumentException("Cliente nao existe"));
     }
 
     public Cliente cadastrarCliente(String nome, String telefone, String email, String endereco) {

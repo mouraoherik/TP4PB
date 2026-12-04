@@ -3,12 +3,15 @@ package br.com.infnet.tp3pb.service;
 import br.com.infnet.tp3pb.model.Pedido;
 import br.com.infnet.tp3pb.model.StatusPedido;
 import br.com.infnet.tp3pb.repository.PedidoRepository;
+import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.Year;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 @Service
 public class PedidoService {
@@ -27,22 +30,21 @@ public class PedidoService {
     }
 
     public Pedido buscarPorId(Long id){
-        return repository.buscarPorId(id).orElseThrow();
+        return repository.buscarPorId(id).orElseThrow(() -> new NoSuchElementException("Pedido nao existe"));
     }
 
 
-    public Pedido cadastrarPedido(Long idCliente, Long idInstrumento, LocalDate dataEntrada, LocalDate dataEntrega,
+    public Pedido cadastrarPedido(Long idCliente, Long idInstrumento, LocalDate dataEntrada,
                                   String problemaRelatado, BigDecimal preco){
         validarCliente(idCliente);
         validarInstrumento(idInstrumento);
         StatusPedido statusPedido = StatusPedido.AGUARDANDO_ORCAMENTO;
 
-
         return repository.adicionar(id -> new Pedido(id,
                 idCliente,
                 idInstrumento,
                 dataEntrada,
-                dataEntrega,
+                null,
                 problemaRelatado,
                 preco,
                 statusPedido));
@@ -79,9 +81,9 @@ public class PedidoService {
 
     public Pedido atualizarDataEntrega(Long id,LocalDate data){
         Pedido atualizado = buscarPorId(id);
-        atualizado.setDataEntrega(data);
-        repository.atualizar(atualizado);
-
+        if (data.isBefore(atualizado.getDataEntrada())){
+            throw new IllegalArgumentException("A data de entrega nao pode ser no passado");
+        }
         return atualizado;
     }
 
