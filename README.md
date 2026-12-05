@@ -73,7 +73,6 @@ abertura de pedidos de serviço e acompanhamento da fase de cada pedido.
 ```
 
 **Pedido** (`POST /pedidos`). O `idCliente` e o `idInstrumento` precisam existir.
-O `dataEntrega` é opcional.
 
 ```json
 {
